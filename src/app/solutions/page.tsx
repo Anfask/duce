@@ -25,20 +25,22 @@ export default function SolutionsPage() {
       />
 
       {/* Sticky Hairline Anchor Rail */}
-      <div className="sticky top-[61px] z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
-        <div className="site-container flex gap-6 overflow-x-auto py-3.5">
-          {solutionsData.map((sol) => (
-            <a
-              key={sol.id}
-              href={`#${sol.id}`}
-              className="shrink-0 font-display text-xs font-medium text-slate-600 transition-colors hover:text-[#083183]"
-            >
-              <span className="mr-1.5 font-mono text-xs text-slate-500">
-                {sol.index}
-              </span>
-              {sol.shortTitle}
-            </a>
-          ))}
+      <div className="sticky top-[68px] z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md lg:top-[69px]">
+        <div className="site-container">
+          <div className="no-scrollbar -mx-4 flex items-center gap-5 overflow-x-auto px-4 py-1 sm:mx-0 sm:gap-6 sm:px-0">
+            {solutionsData.map((sol) => (
+              <a
+                key={sol.id}
+                href={`#${sol.id}`}
+                className="inline-flex min-h-[44px] shrink-0 items-center font-display text-xs font-medium text-slate-600 transition-colors hover:text-[#083183] sm:text-sm"
+              >
+                <span className="mr-1.5 font-mono text-xs text-slate-500">
+                  {sol.index}
+                </span>
+                {sol.shortTitle}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -108,7 +110,7 @@ export default function SolutionsPage() {
                       <div className="mt-8">
                         <Link
                           href={`/contact?topic=${encodeURIComponent(sol.title)}`}
-                          className={buttonVariants({ variant: "brand", size: "md" })}
+                          className={`${buttonVariants({ variant: "brand", size: "md" })} w-full sm:w-auto`}
                         >
                           Request Solution Walkthrough
                         </Link>

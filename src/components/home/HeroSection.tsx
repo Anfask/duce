@@ -29,7 +29,7 @@ export function HeroSection() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden border-b border-slate-200 bg-white pt-28 sm:pt-34 lg:pt-38">
+    <section className="relative overflow-hidden border-b border-slate-200 bg-white pt-24 sm:pt-32 lg:pt-36">
       {/* Subtle Architectural Radial Top Illumination on Pure White */}
       <div
         aria-hidden="true"
@@ -79,17 +79,17 @@ export function HeroSection() {
           initial={prefersReduced ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.36, ease: EDITORIAL_EASE }}
-          className="mt-7 flex flex-wrap items-center justify-center gap-3.5"
+          className="mt-7 flex w-full max-w-xs flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center sm:gap-3.5"
         >
           <Link
             href="/services"
-            className={buttonVariants({ variant: "brand", size: "lg" })}
+            className={`${buttonVariants({ variant: "brand", size: "lg" })} w-full sm:w-auto`}
           >
             Explore Our Expertise
           </Link>
           <Link
             href="/contact"
-            className={buttonVariants({ variant: "outline", size: "lg" })}
+            className={`${buttonVariants({ variant: "outline", size: "lg" })} w-full sm:w-auto`}
           >
             Start a Project
           </Link>

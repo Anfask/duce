@@ -47,7 +47,7 @@ export function TechEcosystemSection() {
         </ScrollReveal>
 
         {/* Unboxed Hairline Underline Layer Filter */}
-        <div className="mt-12 flex items-center justify-start gap-1 overflow-x-auto border-b border-slate-200 pb-px lg:justify-center">
+        <div className="no-scrollbar -mx-4 mt-10 flex items-center justify-start gap-1 overflow-x-auto border-b border-slate-200 px-4 pb-px sm:mx-0 sm:mt-12 sm:px-0 lg:justify-center">
           {[{ id: "all", name: "All Layers" }, ...technologyCategories].map(
             (cat) => {
               const active = activeCategory === cat.id;
@@ -57,7 +57,7 @@ export function TechEcosystemSection() {
                   type="button"
                   onClick={() => setActiveCategory(cat.id)}
                   className={cn(
-                    "relative shrink-0 px-4 py-3.5 text-xs font-medium transition-colors cursor-pointer sm:text-sm",
+                    "relative min-h-[44px] shrink-0 px-3.5 py-3.5 text-xs font-medium transition-colors cursor-pointer sm:px-4 sm:text-sm",
                     active
                       ? "text-[#083183]"
                       : "text-slate-600 hover:text-[#0A1120]"

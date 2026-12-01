@@ -360,7 +360,13 @@ export function ContactForm() {
         <p className="text-xs text-slate-500">
           All enquiries are handled confidentially under NDA when requested.
         </p>
-        <Button type="submit" variant="brand" size="lg" disabled={isSubmitting}>
+        <Button
+          type="submit"
+          variant="brand"
+          size="lg"
+          disabled={isSubmitting}
+          className="w-full sm:w-auto"
+        >
           {isSubmitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />

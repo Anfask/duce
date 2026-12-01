@@ -151,13 +151,13 @@ export function SiteHeader() {
             </Link>
           </div>
 
-          {/* Mobile Trigger */}
+          {/* Mobile Trigger (44x44 accessible tap target) */}
           <button
             type="button"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpenPath(mobileOpen ? null : pathname)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 bg-white text-[#0B1524] transition-colors hover:border-slate-300 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-slate-200 bg-white text-[#0B1524] transition-colors hover:border-slate-300 lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -296,12 +296,18 @@ export function SiteHeader() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-white px-6 pt-24 pb-10 lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-white pt-24 pb-10 lg:hidden"
           >
-            <div className="flex flex-1 flex-col justify-between gap-10">
-              <nav aria-label="Mobile Navigation" className="flex flex-col divide-y divide-slate-200">
-                {[...siteConfig.navigation.primary, ...siteConfig.navigation.secondary].map(
-                  (item) => {
+            <div className="site-container flex flex-1 flex-col justify-between gap-8">
+              <div>
+                <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0C556D]">
+                  Navigation
+                </p>
+                <nav
+                  aria-label="Mobile Primary Navigation"
+                  className="flex flex-col divide-y divide-slate-200 border-y border-slate-200"
+                >
+                  {siteConfig.navigation.primary.map((item) => {
                     const isActive =
                       item.href === "/"
                         ? pathname === "/"
@@ -312,16 +318,46 @@ export function SiteHeader() {
                         href={item.href}
                         onClick={() => setMobileOpenPath(null)}
                         className={cn(
-                          "py-4 font-display text-xl font-medium transition-colors",
-                          isActive ? "text-[#083183]" : "text-[#0B1524] hover:text-[#083183]"
+                          "flex min-h-[48px] items-center justify-between py-3.5 font-display text-lg font-medium transition-colors sm:text-xl",
+                          isActive
+                            ? "text-[#083183]"
+                            : "text-[#0A1120] hover:text-[#083183]"
+                        )}
+                      >
+                        <span>{item.label}</span>
+                        <ArrowRight className="h-4 w-4 text-slate-400" />
+                      </Link>
+                    );
+                  })}
+                </nav>
+
+                <p className="mt-7 mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0C556D]">
+                  Explore More
+                </p>
+                <nav
+                  aria-label="Mobile Secondary Navigation"
+                  className="grid grid-cols-2 gap-x-6 gap-y-1 border-t border-slate-200 pt-3"
+                >
+                  {siteConfig.navigation.secondary.map((item) => {
+                    const isActive = pathname.startsWith(item.href);
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setMobileOpenPath(null)}
+                        className={cn(
+                          "flex min-h-[44px] items-center font-display text-base font-medium transition-colors",
+                          isActive
+                            ? "text-[#083183]"
+                            : "text-slate-700 hover:text-[#083183]"
                         )}
                       >
                         {item.label}
                       </Link>
                     );
-                  }
-                )}
-              </nav>
+                  })}
+                </nav>
+              </div>
 
               <div className="space-y-4 border-t border-slate-200 pt-6">
                 <Link
@@ -331,12 +367,12 @@ export function SiteHeader() {
                 >
                   Start a Project
                 </Link>
-                <div className="flex items-center justify-between text-xs text-slate-500">
+                <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
                   <Link href="/privacy-policy" onClick={() => setMobileOpenPath(null)}>
                     Privacy Policy
                   </Link>
                   <Link href="/terms-and-conditions" onClick={() => setMobileOpenPath(null)}>
-                    Terms & Conditions
+                    Terms &amp; Conditions
                   </Link>
                 </div>
               </div>

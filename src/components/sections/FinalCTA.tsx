@@ -63,16 +63,22 @@ export function FinalCTA({
             {subcopy}
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3.5">
+          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:mt-10 sm:flex-row sm:items-center sm:gap-3.5">
             <Link
               href="/contact"
-              className={buttonVariants({ variant: "brand", size: "lg" })}
+              className={cn(
+                buttonVariants({ variant: "brand", size: "lg" }),
+                "w-full sm:w-auto"
+              )}
             >
               Start a Project
             </Link>
             <Link
               href="/contact#consultation"
-              className={buttonVariants({ variant: "outline", size: "lg" })}
+              className={cn(
+                buttonVariants({ variant: "outline", size: "lg" }),
+                "w-full sm:w-auto"
+              )}
             >
               Talk to Our Team
             </Link>

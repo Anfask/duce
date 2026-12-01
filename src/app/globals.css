@@ -87,7 +87,16 @@ body {
 }
 
 .site-section {
-  padding-block: clamp(3.5rem, 6.5vw, 6.5rem);
+  padding-block: clamp(2.75rem, 6vw, 6.25rem);
+}
+
+/* Clean touch-scrollable horizontal tab bars without visible scrollbars */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .text-brand-gradient {

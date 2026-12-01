@@ -85,16 +85,16 @@ export default function ProductsPage() {
                     ))}
                   </div>
 
-                  <div className="mt-8 flex flex-wrap gap-3">
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <Link
                       href={`/contact?topic=${encodeURIComponent(product.title)}`}
-                      className={buttonVariants({ variant: "brand", size: "md" })}
+                      className={`${buttonVariants({ variant: "brand", size: "md" })} w-full sm:w-auto`}
                     >
                       Schedule Product Demo
                     </Link>
                     <Link
                       href={`/solutions#${product.id}`}
-                      className={buttonVariants({ variant: "outline", size: "md" })}
+                      className={`${buttonVariants({ variant: "outline", size: "md" })} w-full sm:w-auto`}
                     >
                       Architecture Details
                     </Link>

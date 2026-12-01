@@ -313,11 +313,11 @@ export function ServicesShowcase() {
         </div>
 
         {/* Unboxed Hairline Underline Filter Bar + GSAP Scroll Progress Rail */}
-        <div className="mt-12 flex flex-col gap-5 border-b border-slate-300/80 pb-px lg:flex-row lg:items-end lg:justify-between">
+        <div className="mt-10 flex flex-col gap-5 border-b border-slate-300/80 pb-px sm:mt-12 lg:flex-row lg:items-end lg:justify-between">
           <div
             role="tablist"
             aria-label="Service practice filters"
-            className="flex items-center gap-1 overflow-x-auto"
+            className="no-scrollbar -mx-4 flex items-center gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0"
           >
             {filterTabs.map((tab) => {
               const isActive = activeGroup === tab.id;
@@ -329,7 +329,7 @@ export function ServicesShowcase() {
                   type="button"
                   onClick={() => handleFilterChange(tab.id)}
                   className={cn(
-                    "relative shrink-0 px-4 py-3 text-xs font-medium transition-colors cursor-pointer sm:text-sm",
+                    "relative min-h-[44px] shrink-0 px-3.5 py-3 text-xs font-medium transition-colors cursor-pointer sm:px-4 sm:text-sm",
                     isActive
                       ? "text-[#083183]"
                       : "text-slate-600 hover:text-[#0A1120]"
@@ -349,7 +349,7 @@ export function ServicesShowcase() {
           </div>
 
           {/* Scroll-Scrubbed Practice Progress Bar */}
-          <div className="flex w-full max-w-xs items-center gap-3 pb-3">
+          <div className="flex w-full items-center gap-3 pb-3 lg:max-w-xs">
             <span className="font-mono text-xs uppercase tracking-[0.16em] text-slate-600">
               Index
             </span>
@@ -454,16 +454,22 @@ export function ServicesShowcase() {
         </div>
 
         {/* Clean Bottom Actions */}
-        <ScrollReveal className="mt-14 flex flex-wrap items-center justify-center gap-4">
+        <ScrollReveal className="mt-12 flex flex-col items-stretch justify-center gap-3 sm:mt-14 sm:flex-row sm:items-center sm:gap-4">
           <Link
             href="/services"
-            className={buttonVariants({ variant: "brand", size: "lg" })}
+            className={cn(
+              buttonVariants({ variant: "brand", size: "lg" }),
+              "w-full sm:w-auto"
+            )}
           >
             Explore All Services
           </Link>
           <Link
             href="/contact"
-            className={buttonVariants({ variant: "outline", size: "lg" })}
+            className={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "w-full sm:w-auto"
+            )}
           >
             Discuss Your Requirements
           </Link>

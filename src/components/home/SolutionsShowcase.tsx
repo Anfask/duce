@@ -71,7 +71,7 @@ export function SolutionsShowcase() {
         <div
           role="tablist"
           aria-label="Cyberduce Software Solutions"
-          className="mt-12 flex items-center justify-start gap-1 overflow-x-auto border-b border-slate-200 pb-px lg:justify-center"
+          className="no-scrollbar -mx-4 mt-10 flex items-center justify-start gap-1 overflow-x-auto border-b border-slate-200 px-4 pb-px sm:mx-0 sm:mt-12 sm:px-0 lg:justify-center"
         >
           {solutionsData.map((sol, idx) => {
             const active = idx === selectedIndex;
@@ -83,10 +83,10 @@ export function SolutionsShowcase() {
                 aria-selected={active}
                 onClick={() => setSelectedIndex(idx)}
                 className={cn(
-                  "relative shrink-0 px-4 py-3.5 text-xs font-medium transition-colors cursor-pointer sm:text-sm",
+                  "relative min-h-[44px] shrink-0 px-3.5 py-3.5 text-xs font-medium transition-colors cursor-pointer sm:px-4 sm:text-sm",
                   active
                     ? "text-[#083183]"
-                    : "text-slate-500 hover:text-[#0A1120]"
+                    : "text-slate-600 hover:text-[#0A1120]"
                 )}
               >
                 <span className="mr-1.5 font-mono text-[10px] opacity-65">
@@ -254,7 +254,7 @@ export function SolutionsShowcase() {
                       </defs>
                     </svg>
 
-                    <div className="grid grid-cols-2 divide-y divide-slate-200 border-y border-slate-200 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+                    <div className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-slate-200 py-5 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-slate-200 sm:py-0">
                       {stages.map((stage, idx) => (
                         <motion.div
                           key={stage}
@@ -265,7 +265,7 @@ export function SolutionsShowcase() {
                             delay: idx * 0.05,
                             ease: EDITORIAL_EASE,
                           }}
-                          className="py-4 sm:px-4 sm:first:pl-0 sm:last:pr-0"
+                          className="sm:px-4 sm:py-4 sm:first:pl-0 sm:last:pr-0"
                         >
                           <span className="font-mono text-xs font-semibold text-[#083183]">
                             0{idx + 1}

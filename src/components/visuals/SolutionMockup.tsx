@@ -214,16 +214,16 @@ export function SolutionMockup({ type, title, className }: SolutionMockupProps) 
       <div className="h-[2px] w-full bg-brand-gradient" />
 
       <div className="pt-5">
-        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 pb-5">
+        <div className="flex flex-col gap-2 border-b border-slate-200 pb-5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-3">
           <div>
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#0C556D]">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#0C556D]">
               {cfg.subtitle}
             </p>
             <h4 className="mt-1.5 font-display text-xl font-semibold tracking-[-0.02em] text-[#0A1120] sm:text-2xl">
               {title}
             </h4>
           </div>
-          <span className="font-mono text-[11px] text-slate-500">
+          <span className="font-mono text-xs text-slate-600">
             {cfg.architectureNote}
           </span>
         </div>

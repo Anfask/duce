@@ -9,10 +9,10 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t border-slate-200 bg-[#F6F8FB] text-slate-700">
-      <div className="site-container pt-14 pb-10 sm:pt-16 sm:pb-12">
-        <div className="grid gap-12 lg:grid-cols-12">
+      <div className="site-container pt-12 pb-10 sm:pt-16 sm:pb-12">
+        <div className="grid gap-10 sm:grid-cols-12 lg:gap-12">
           {/* Brand Column */}
-          <div className="lg:col-span-4">
+          <div className="sm:col-span-12 lg:col-span-4">
             <BrandLogo size="sm" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-600">
               {siteConfig.shortDescription}

@@ -63,7 +63,7 @@ export function ProcessSection() {
             />
           </div>
 
-          <div className="grid gap-10 divide-y divide-slate-200 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-y-0">
+          <div className="grid divide-y divide-slate-200 lg:grid-cols-5 lg:divide-x lg:divide-y-0">
             {processStages.map((stage, idx) => (
               <motion.div
                 key={stage.number}
@@ -75,7 +75,7 @@ export function ProcessSection() {
                   delay: idx * 0.08,
                   ease: EDITORIAL_EASE,
                 }}
-                className="relative pt-8 first:pt-0 lg:px-6 lg:pt-0 lg:first:pl-0 lg:last:pr-0"
+                className="relative py-7 first:pt-0 last:pb-0 lg:px-6 lg:py-0 lg:first:pl-0 lg:last:pr-0"
               >
                 {/* Node Marker Sitting Directly on the Timeline */}
                 <div className="relative z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#083183] bg-white font-mono text-xs font-semibold text-[#083183]">

@@ -45,7 +45,7 @@ export default async function InsightArticlePage({
 
   return (
     <>
-      <article className="border-b border-slate-200 bg-white pt-32 pb-20 sm:pt-36">
+      <article className="border-b border-slate-200 bg-white pt-26 pb-16 sm:pt-32 sm:pb-20 lg:pt-36">
         <div className="site-container max-w-4xl">
           <Link
             href="/insights"

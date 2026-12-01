@@ -732,7 +732,7 @@ export function BrandIntroSection() {
         {/* Centered Scroll-Illuminated About Cyberduce Manifesto */}
         <div
           ref={manifestoRef}
-          className="border-b border-slate-200/90 pb-16 text-center lg:pb-20"
+          className="border-b border-slate-200/90 pb-12 text-center sm:pb-16 lg:pb-20"
         >
           <div className="inline-flex items-center gap-3">
             <span className="h-px w-8 bg-slate-300" />
@@ -775,7 +775,7 @@ export function BrandIntroSection() {
         </div>
 
         {/* Clean Centered Section Sub-Header */}
-        <ScrollReveal className="mx-auto mt-16 max-w-3xl text-center lg:mt-20">
+        <ScrollReveal className="mx-auto mt-12 max-w-3xl text-center sm:mt-16 lg:mt-20">
           <h2 className="font-display text-3xl font-semibold tracking-[-0.035em] text-[#0A1120] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
             <MaskedLine>Technology That Moves</MaskedLine>
             <MaskedLine delay={0.08} className="text-brand-gradient">
@@ -787,10 +787,10 @@ export function BrandIntroSection() {
         {/* Clean Scroll-Synchronized Editorial Split Stage */}
         <div
           ref={scrollStageRef}
-          className="mt-16 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:items-start"
+          className="mt-10 grid gap-10 sm:mt-14 lg:mt-20 lg:grid-cols-12 lg:items-start lg:gap-12"
         >
           {/* Left: Clean Scroll-Tracked Discipline Index (Unboxed, Hairline Driven) */}
-          <div className="relative pl-6 lg:col-span-6">
+          <div className="relative pl-5 sm:pl-6 lg:col-span-6">
             {/* Scroll-Scrubbed Brand Progress Spine */}
             <div
               aria-hidden="true"
@@ -899,7 +899,7 @@ export function BrandIntroSection() {
                 </div>
 
                 {/* Morphing Vector Architecture Diagram */}
-                <div className="my-6 h-[245px] w-full sm:h-[275px]">
+                <div className="my-5 h-[200px] w-full sm:my-6 sm:h-[245px] lg:h-[275px]">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={active.code}

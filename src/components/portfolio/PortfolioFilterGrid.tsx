@@ -33,7 +33,7 @@ export function PortfolioFilterGrid() {
   return (
     <div>
       {/* Unboxed Hairline Underline Category Bar */}
-      <div className="flex items-center gap-1 overflow-x-auto border-b border-slate-200 pb-px">
+      <div className="no-scrollbar -mx-4 flex items-center gap-1 overflow-x-auto border-b border-slate-200 px-4 pb-px sm:mx-0 sm:px-0">
         {portfolioCategories.map((cat) => {
           const active = selectedCategory === cat;
           return (
@@ -42,7 +42,7 @@ export function PortfolioFilterGrid() {
               type="button"
               onClick={() => setSelectedCategory(cat)}
               className={cn(
-                "relative shrink-0 px-4 py-3 text-xs font-medium transition-colors cursor-pointer sm:text-sm",
+                "relative min-h-[44px] shrink-0 px-3.5 py-3 text-xs font-medium transition-colors cursor-pointer sm:px-4 sm:text-sm",
                 active ? "text-[#083183]" : "text-slate-600 hover:text-[#0A1120]"
               )}
             >
@@ -72,7 +72,7 @@ export function PortfolioFilterGrid() {
           {filtered.map((project, idx) => (
             <article
               key={project.id}
-              className="group grid gap-12 py-14 lg:grid-cols-12 lg:items-start lg:py-16"
+              className="group grid gap-10 py-10 sm:py-14 lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-16"
             >
               <div
                 className={

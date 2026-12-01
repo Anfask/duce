@@ -15,11 +15,17 @@ export default function NotFound() {
           The page you are looking for may have been moved or renamed. Return to
           the homepage or contact our team.
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link href="/" className={buttonVariants({ variant: "brand", size: "md" })}>
+        <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+          <Link
+            href="/"
+            className={`${buttonVariants({ variant: "brand", size: "md" })} w-full sm:w-auto`}
+          >
             Back to Home
           </Link>
-          <Link href="/contact" className={buttonVariants({ variant: "outline", size: "md" })}>
+          <Link
+            href="/contact"
+            className={`${buttonVariants({ variant: "outline", size: "md" })} w-full sm:w-auto`}
+          >
             Contact Us
           </Link>
         </div>

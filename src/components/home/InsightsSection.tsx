@@ -104,7 +104,7 @@ export function InsightsSection() {
           </motion.div>
 
           {/* Secondary Articles (Open Right Column separated by Hairline Rules) */}
-          <div className="divide-y divide-slate-200 lg:col-span-6 lg:border-l lg:border-slate-200 lg:pl-12">
+          <div className="divide-y divide-slate-200 border-t border-slate-200 pt-8 lg:col-span-6 lg:border-t-0 lg:border-l lg:border-slate-200 lg:pt-0 lg:pl-12">
             {secondary.map((article, idx) => (
               <motion.div
                 key={article.slug}

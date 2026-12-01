@@ -35,7 +35,7 @@ export function InsightsBrowser() {
     <div>
       {/* Unboxed Hairline Filter Bar + Minimal Underline Search */}
       <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 lg:flex-row lg:items-end">
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="no-scrollbar -mx-4 flex items-center gap-1 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
           {insightCategories.map((cat) => {
             const active = category === cat;
             return (
@@ -44,7 +44,7 @@ export function InsightsBrowser() {
                 type="button"
                 onClick={() => setCategory(cat)}
                 className={cn(
-                  "relative px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer sm:text-sm",
+                  "relative min-h-[44px] shrink-0 px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer sm:text-sm",
                   active
                     ? "text-[#083183]"
                     : "text-slate-600 hover:text-[#0A1120]"
@@ -59,7 +59,7 @@ export function InsightsBrowser() {
           })}
         </div>
 
-        <div className="relative w-full max-w-xs">
+        <div className="relative w-full lg:max-w-xs">
           <Search className="pointer-events-none absolute top-1/2 left-0 h-4 w-4 -translate-y-1/2 text-slate-500" />
           <input
             type="search"
