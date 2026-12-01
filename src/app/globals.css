@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Authentic Brand Palette derived from Cyberduce Logo */
+  --color-brand-indigo: #1D1980;
+  --color-brand-deep-blue: #08208B;
+  --color-brand-royal: #083183;
+  --color-brand-cobalt: #243D78;
+  --color-brand-deep-teal: #0C556D;
+  --color-brand-ocean: #2C636F;
+  --color-brand-teal-green: #25977C;
+  --color-brand-emerald: #309A5F;
+  --color-brand-emerald-vivid: #39A360;
+
+  /* Crisp Light Editorial Surfaces */
+  --color-canvas: #FFFFFF;
+  --color-surface: #F6F8FB;
+  --color-surface-elevated: #EEF2F7;
+
+  /* Foreground Hierarchy */
+  --color-ink-primary: #0A1120;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748B;
+
+  /* Typography */
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #F6F8FB;
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text-primary: #0A1120;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --gradient-brand: linear-gradient(115deg, #083183 0%, #0C556D 52%, #309A5F 100%);
+}
+
+html {
+  background-color: #FFFFFF;
+  color: #0A1120;
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #0A1120;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F6F8FB;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+::selection {
+  background: rgba(8, 49, 131, 0.14);
+  color: #083183;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Fluid screen-adaptive layout container & section rhythm */
+.site-container {
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 4.5rem);
+}
+
+.site-section {
+  padding-block: clamp(3.5rem, 6.5vw, 6.5rem);
+}
+
+.text-brand-gradient {
+  background: linear-gradient(115deg, #083183 0%, #0C556D 52%, #309A5F 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-brand-gradient {
+  background: linear-gradient(115deg, #083183 0%, #0C556D 52%, #309A5F 100%);
+}
+
+/* Subtle architectural micro-grid for select editorial surfaces */
+.bg-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(10, 17, 32, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 17, 32, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Award-winning white editorial card surface with refined elevation & top brand hairline */
+.award-card {
+  position: relative;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 1rem;
+  box-shadow:
+    0 1px 2px rgba(10, 17, 32, 0.03),
+    0 8px 24px -16px rgba(8, 49, 131, 0.09);
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.award-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(115deg, #083183 0%, #0C556D 52%, #309A5F 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.award-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(8, 49, 131, 0.28);
+  box-shadow:
+    0 2px 6px rgba(10, 17, 32, 0.04),
+    0 24px 48px -20px rgba(8, 49, 131, 0.16);
+}
+
+.award-card:hover::before {
+  transform: scaleX(1);
+}
+
+.award-card-static {
+  position: relative;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 1rem;
+  box-shadow:
+    0 1px 2px rgba(10, 17, 32, 0.03),
+    0 12px 32px -20px rgba(8, 49, 131, 0.1);
+}
+
+/* Interactive cursor-tracking light-mode spotlight sheen */
+.spotlight-surface {
+  --mx: 50%;
+  --my: 50%;
+}
+
+.spotlight-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(8, 49, 131, 0.075),
+    rgba(48, 154, 95, 0.045) 45%,
+    transparent 75%
+  );
+}
+
+.spotlight-surface:hover::after {
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 2px solid #083183;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
